@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riact</title>
+<meta name="theme-color" content="#0d0a14">
+<meta name="description" content="Riact: meet, match and chat.">
+<style>
+:root{--bg:#0d0a14;--card:#1a1422;--c2:#241b2e;--pink:#ff2d6f;--p2:#ff5c8a;--mut:#a79bb5;--line:#2c2338;--green:#2ee66b}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none;-webkit-tap-highlight-color:transparent}*::-webkit-scrollbar{display:none}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:"Poppins","Segoe UI",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;border:0;background:none;outline:0}button{cursor:pointer}
+input,select,textarea{background:var(--card);border-radius:14px;padding:14px 16px;width:100%;margin-bottom:10px;font-size:14px}select option{background:#1a1422}
+#app{height:100%}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:24px;background:var(--pink);font-weight:600;margin-top:6px;gap:8px}.btn.g{background:var(--c2)}
+.card{background:var(--card);border-radius:22px;padding:22px}.c{width:min(440px,calc(100% - 24px));margin:20px auto;max-height:calc(100% - 40px);overflow-y:auto}
+.lg{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;margin-bottom:16px}.lg i{font-style:normal;color:var(--p2)}
+.err{color:#ff7a95;font-size:12px;min-height:16px;margin:2px 0}.empty{color:var(--mut);text-align:center;padding:60px 16px;font-size:14px}
+.shell{display:flex;height:100%}.main{flex:1;min-width:0;display:flex;flex-direction:column;padding-bottom:64px}.side,.rp{display:none}
+.bn{position:fixed;bottom:0;left:0;right:0;display:flex;background:#100c18;border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.bn button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);position:relative}.bn .on{color:var(--pink)}.bn span{font-size:20px}
+.bdg{background:var(--pink);color:#fff;border-radius:9px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;font-style:normal;margin-left:auto}
+.bar{padding:14px 16px 4px;display:flex;flex-direction:column;gap:10px}.pills{display:flex;gap:8px;overflow-x:auto}
+.pl{flex:none;padding:9px 16px;border-radius:20px;background:var(--card);font-size:13px;border:1px solid var(--line)}.pl.on{background:var(--pink);border-color:var(--pink);font-weight:600}
+.scroll{flex:1;overflow-y:auto;padding:10px 16px 16px;overflow-x:hidden}
+.feed{display:grid;gap:14px;grid-template-columns:1fr}
+.fc{position:relative;aspect-ratio:1/.95;border-radius:20px;overflow:hidden;cursor:pointer;background:var(--card);border:1px solid var(--line)}.fc>img{width:100%;height:100%;object-fit:cover;display:block}
+.in{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,#000d)}.in h3{font-size:20px}.in p{font-size:13px;color:#e8dff0;margin:2px 0 6px;padding-right:110px}
+.chip{display:inline-block;padding:5px 11px;border-radius:9px;background:#fff2;font-size:12px;margin:0 6px 4px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.acts{position:absolute;right:12px;bottom:14px;display:flex;gap:8px}.acts button{width:44px;height:44px;border-radius:50%;background:#0009;font-size:18px;border:1px solid #fff4}.acts .y{background:var(--pink);border:0}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}.row img{width:48px;height:48px;border-radius:50%;object-fit:cover}.row p{color:var(--mut);font-size:13px}
+.head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.head img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ic{width:38px;height:38px;border-radius:50%;background:var(--c2);flex:none}
+.msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:75%;padding:10px 14px;border-radius:18px;font-size:14px;background:var(--c2);overflow-wrap:anywhere;word-break:break-word}.m.me{align-self:flex-end;background:var(--pink)}
+.m img{max-width:100%;border-radius:12px;display:block}.m time{display:block;font-size:10px;color:#fff9;margin-top:2px;text-align:right}
+.comp{display:flex;gap:8px;align-items:center;padding:10px 12px}.comp input{margin:0;border-radius:23px}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.ph div{position:relative;width:72px;height:72px}.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px}.ph button{position:absolute;top:-6px;right:-6px;background:var(--pink);border-radius:50%;width:22px;height:22px;font-size:11px}
+.add{width:72px;height:72px;border-radius:12px;background:var(--c2);display:grid;place-items:center;font-size:24px;cursor:pointer}
+.mod{position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center}.mod .c{margin:0}.big{width:100%;border-radius:16px;margin-bottom:10px;max-height:46vh;object-fit:cover}.sm{width:30%;border-radius:10px;margin:0 6px 10px 0}
+.row2{display:flex;gap:10px}.pol p{font-size:13.5px;line-height:1.6;color:#d8cde4;margin-bottom:8px}.pol h4{margin:14px 0 4px}
+.off{background:#b3123f;font-size:12px;text-align:center;padding:6px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--c2);padding:10px 18px;border-radius:20px;font-size:13px;z-index:50}
+@media(min-width:900px){
+.main{padding-bottom:0}.bn{display:none}
+.side{display:flex;flex-direction:column;gap:6px;width:230px;padding:22px 14px;border-right:1px solid var(--line);flex:none}
+.side button{display:flex;gap:12px;align-items:center;height:46px;padding:0 14px;border-radius:14px;font-size:15px;text-align:left}.side .on{background:var(--c2);color:var(--pink)}
+.feed{grid-template-columns:repeat(2,1fr);gap:18px}.scroll{padding:14px 24px}.bar{padding:16px 24px 4px}}
+@media(min-width:1200px){.rp{display:block;width:300px;flex:none;padding:16px;overflow-y:auto}.feed{grid-template-columns:1fr}
+.fc{display:flex;aspect-ratio:auto;height:260px}.fc>img{width:44%;flex:none}.in{position:static;flex:1;background:none;padding:28px}.in h3{font-size:24px}.in p{padding:0;margin:8px 0 12px;font-size:15px}}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px}.pg button{position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:var(--c2)}.pg img{width:100%;height:100%;object-fit:cover;display:block}.pg b{position:absolute;left:6px;bottom:4px;font-size:12px;text-shadow:0 1px 3px #000}
+.st{display:flex;justify-content:center;gap:28px;margin:10px 0 12px}.st b{display:block;font-size:18px}.st span{font-size:12px;color:var(--mut)}
+.acts .lk{background:#fff;color:var(--pink)}
+.deg{background:#7a4a00;font-size:12px;text-align:center;padding:6px}
+.rk{width:32px;font-weight:700;color:var(--mut);text-align:center;flex:none;font-size:20px}.ft{display:flex;gap:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ====== PASTE YOUR FIREBASE CONFIG HERE ======
+const FB = {
+    apiKey: "AIzaSyBsKIhytv1GTNxaGevlSpzQVYEAPZpbSq0",
+    authDomain: "riact-bad66.firebaseapp.com",
+    projectId: "riact-bad66",
+    storageBucket: "riact-bad66.firebasestorage.app",
+    messagingSenderId: "348896024730",
+    appId: "1:348896024730:web:ed9a4b5f66e2c91504a723"
+  };
+// =============================================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// ====== FILL THESE IN BEFORE LAUNCH (shown in the privacy policy) ======
+const ORG={name:"[your company name]",addr:"[address]",email:"[privacy contact email]"};
+// =======================================================================
+let auth,db,U=[],CU=null,S={uid:null,me:null,users:{},liked:new Set(),matches:[],posts:[],pl:new Set(),likedMe:new Set(),blocked:new Set(),blockedBy:new Set(),hidden:new Set(),onl:new Set(),out:[],pc:{},gone:new Set(),old:[],live:[],more:0,sv:null,fp:null,fq:[],fame:"people",rep:null,post:null,pf:{img:"",cap:""},scr:"load",mode:"in",f:"All",on:0,q:"",net:navigator.onLine,msgs:[],chat:null,edit:null,modal:null,mm:null,back:"auth"};
+const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
+const tip=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)};
+const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const SK=["#6b4230","#8a5a3c","#4a2e20","#a36b48","#5a3826"],HR=["#1d1109","#2b1a10","#0a0a0a","#3a2418"];
+const face=h=>{const sk=SK[h%5],hr=HR[h%4],st=Math.floor(h/5)%4,cl=`hsl(${(h*7)%360},65%,45%)`,bg=`hsl(${h%360},50%,${24+h%12}%)`;
+const back=st===0?`<ellipse cx='50' cy='52' rx='30' ry='30' fill='${hr}'/>`:st===1?`<path d='M20 100c-6-40 4-70 30-70s36 30 30 70z' fill='${hr}'/>`:"";
+const top=st===2?`<path d='M32 46c2-18 34-18 36 0-10-5-26-5-36 0z' fill='${hr}'/>`:st===3?`<path d='M31 48c0-22 38-22 38 0-8-8-30-8-38 0z' fill='${hr}'/><rect x='31' y='40' width='38' height='5' rx='2' fill='${cl}'/>`:`<path d='M32 46c4-16 32-16 36 0-9-6-27-6-36 0z' fill='${hr}'/>`;
+return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'><rect width='100' height='130' fill='${bg}'/>${back}<path d='M12 130c0-30 16-44 38-44s38 14 38 44z' fill='${cl}'/><ellipse cx='50' cy='58' rx='14' ry='17' fill='${sk}'/>${top}<circle cx='44' cy='56' r='1.6' fill='#111'/><circle cx='56' cy='56' r='1.6' fill='#111'/><path d='M45 65q5 4 10 0' stroke='#7a2a2a' fill='none' stroke-width='1.6'/></svg>`)};
+const photo=(u,i=0)=>u.photos&&/^data:image\//.test(u.photos[i]||"")?u.photos[i]:face(hash(u.id||u.name)%997);
+const isOn=u=>S.net&&S.onl.has(u.id);
+const MAXP=2,MAXPOSTS=3;
+try{S.mute=localStorage.mute==="1"}catch(e){}
+const oth=mid=>mid.split("_").find(x=>x!==S.uid);
+const unread=m=>(m.unread&&m.unread[S.uid])||0;
+const totalUnread=()=>S.matches.reduce((a,m)=>a+(bad(oth(m.id))?0:unread(m)),0);
+const lastT=m=>{const x=m.lastAt||m.at;return x&&x.toMillis?x.toMillis():9e15};
+const setTitle=()=>{const n=S.uid?totalUnread():0;document.title=(n?"("+n+") ":"")+"Riact"};
+let AC;const mkAC=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}};
+document.addEventListener("click",mkAC,{once:true});
+function ding(){if(S.mute)return;try{mkAC();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1175,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+const mref=mid=>db.collection("matches").doc(mid);
+const inc=n=>firebase.firestore.FieldValue.increment(n);
+function resetUnread(){const m=S.chat&&S.matches.find(x=>x.id===S.chat.mid);if(m&&unread(m)>0)mref(m.id).update({["unread."+S.uid]:0}).catch(()=>{})}
+function matchPing(prev,first){if(first){const n=totalUnread();if(n&&!S.welcomed){S.welcomed=1;tip("You have "+n+" new message"+(n>1?"s":""));ding()}return}
+let p=null;S.matches.forEach(m=>{const o=prev.find(x=>x.id===m.id);if(unread(m)>(o?unread(o):0)){if(S.scr==="chat"&&S.chat&&S.chat.mid===m.id){resetUnread();ding()}else p=m}});
+if(p){const u=S.users[oth(p.id)];tip("New message"+(u?" from "+u.name:""));ding()}}
+async function sendMsg(mid,t){const b=db.batch();b.set(mref(mid).collection("messages").doc(),{from:S.uid,t,at:ts()});b.update(mref(mid),{["unread."+oth(mid)]:inc(1),lastAt:ts()});await b.commit()}
+const shrink=(f,m,q)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(f)});
+const POL=[["Who we are",`Riact is a dating app operated by ${ORG.name}, ${ORG.addr}, Uganda. Contact: ${ORG.email}.`],["Who can use Riact","You must be 18 or older. We delete accounts of under-18s when we find them."],["What we collect","Account details (name, email, age), profile details you add (photos, bio, gender, interests), your posts, likes, matches and messages, and basic technical data."],["How we use it","To run your account, show profiles, deliver messages, keep Riact safe and improve the app."],["What others see","Your profile and posts (name, age, photos, bio, interests, online status) are visible to other users. Messages are visible only to you and the person you chat with."],["Sharing","We do not sell personal data. We share it only with providers that run Riact (such as Google Firebase hosting, authentication and database), when the law requires, or to protect someone’s safety."],["Keeping and deleting","We keep your data while your account is active. When you delete your account we remove your profile and messages within 30 days, except limited records needed for legal or safety reasons."],["Your rights","Under Uganda’s Data Protection and Privacy Act, 2019, you can ask to access, correct or delete your data, withdraw consent and object to certain uses. You can also complain to the Personal Data Protection Office."],["Security","We use encryption in transit and access rules. No system is perfectly secure, so use a strong, unique password."],["Safety","Block or report any profile, post or chat with the buttons in the app. Our team reviews reports. Meet in public places and tell a friend where you are going."],["Changes","We will tell you in the app before any significant change takes effect."]];
+const nav=[["explore","🔥","Explore"],["fame","🏆","Fame"],["matches","💘","Matches"],["me","👤","Profile"]];
+
+function R(){const a=$("#app");
+if(typeof firebase==="undefined"){a.innerHTML=`<div class="card c"><h2>Firebase couldn’t load</h2><p style="color:var(--mut);margin-top:8px;font-size:14px">This page needs to run from your own website or Live Server with an internet connection. Preview panes block Firebase.</p></div>`;return}
+if(FB.apiKey.startsWith("YOUR")){a.innerHTML=`<div class="card c"><h2>Add your Firebase config</h2><p style="color:var(--mut);margin-top:8px;font-size:14px">Open this file and paste your project’s config into the <b>FB</b> object at the top of the script.</p></div>`;return}
+const s=S.scr;
+if(s==="load"){a.innerHTML='<div class="empty" style="padding-top:40vh;font-size:40px">💘</div>';return}
+if(s==="err"){a.innerHTML='<div class="card c"><h2>Can’t reach the server</h2><p style="color:var(--mut);margin:8px 0 12px;font-size:14px">Check your internet connection and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>';return}
+if(s==="auth"){a.innerHTML=`<div class="card c"><div class="lg">💘 Ria<i>ct</i></div><h2 style="margin-bottom:12px">${S.mode==="in"?"Welcome back":"Create your account"}</h2>${S.mode==="up"?`<input id="an" placeholder="Full name" autocomplete="name">`:""}<input id="ae" type="email" placeholder="Email address" autocomplete="email"><input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="${S.mode==="in"?"current-password":"new-password"}"><p class="err" id="er"></p><button class="btn" onclick="submitAuth()">${S.mode==="in"?"Log in":"Sign up"}</button><button class="btn g" onclick="google()">G&nbsp; Continue with Google</button>${S.mode==="in"?'<p style="text-align:center;margin-top:10px"><a href="#" style="color:var(--mut);font-size:12px" onclick="resetPw();return false">Forgot password?</a></p>':""}<p style="text-align:center;font-size:13px;color:var(--mut);margin-top:14px">${S.mode==="in"?"New here?":"Have an account?"} <a href="#" style="color:var(--pink)" onclick="S.mode=S.mode==='in'?'up':'in';R();return false">${S.mode==="in"?"Sign up":"Log in"}</a></p><p style="text-align:center;font-size:11px;color:var(--mut);margin-top:12px">You must be 18 or older. By continuing you accept our <a href="#" style="color:var(--pink)" onclick="go('privacy');return false">Privacy Policy</a>.</p></div>`;return}
+if(s==="privacy"){a.innerHTML=`<div class="card c pol"><div class="row2" style="align-items:center;margin-bottom:8px"><button class="ic" onclick="go(S.back)" aria-label="Back">‹</button><h2>Privacy Policy</h2></div><p>Last updated: 14 December 2026</p>${POL.map(([t,x],i)=>`<h4>${i+1}. ${t}</h4><p>${x}</p>`).join("")}</div>`;return}
+if(s==="edit"){a.innerHTML=editH();return}
+if(s==="post"){a.innerHTML=postFormH();return}
+if(s==="chat"){const o=S.users[S.chat.o]||{name:"…",id:S.chat.o};a.innerHTML=`<div style="display:flex;flex-direction:column;height:100%;max-width:640px;margin:auto"><div class="head"><button class="ic" onclick="go('matches')" aria-label="Back">‹</button><img src="${photo(o)}" alt="" style="cursor:pointer" onclick="openU('${o.id}')"><div style="cursor:pointer" onclick="openU('${o.id}')"><b>${esc(o.name)}</b><p style="font-size:11px;color:var(--green)">${isOn(o)?"● Online":""}</p></div><button class="ic" style="margin-left:auto" onclick="S.rep={uid:'${o.id}'};R()" aria-label="Report">⚑</button><button class="ic" onclick="blockU('${o.id}')" aria-label="Block">🚫</button></div>${S.net?"":'<div class="off">You’re offline</div>'}${S.deg?'<div class="deg">Riact is very busy right now. Messages will send automatically.</div>':""}<div class="msgs" id="msgs"></div><div class="comp"><label class="ic" title="Send a view-once photo" style="display:grid;place-items:center;cursor:pointer">📎<input type="file" accept="image/*" hidden onchange="pick(this.files)"></label><input id="mi" placeholder="Type a message…" maxlength="1000" onkeydown="if(event.key==='Enter')send()"><button class="ic" style="background:var(--pink);width:46px;height:46px" onclick="send()" aria-label="Send">➤</button></div></div>`+modalH();paint();return}
+let c="";
+if(s==="explore")c=`<div class="bar"><input id="q" style="margin:0;border-radius:24px" placeholder="🔍 Search name, bio, interests…" value="${esc(S.q)}" oninput="S.q=this.value;$('#feed').innerHTML=feedH()"><div class="pills">${["All","Women","Men"].map(g=>`<button class="pl ${S.f===g?"on":""}" onclick="S.f='${g}';R()">${g}</button>`).join("")}<button class="pl ${S.on?"on":""}" onclick="S.on=!S.on;R()">🟢 Online now</button></div></div><div class="scroll" id="feed">${feedH()}</div>`;
+if(s==="matches")c=`<div class="scroll"><h2 style="margin:8px 0">Matches</h2>${matchH()}</div>`;
+if(s==="fame")c=fameH();
+if(s==="blocked")c=`<div class="scroll"><h2 style="margin:8px 0">Blocked people</h2>${[...S.blocked].map(id=>`<div class="row"><img src="${photo(S.users[id]||{id})}" alt=""><b style="flex:1">${esc((S.users[id]||{}).name||"Unknown user")}</b><button class="pl" onclick="unblock('${id}')">Unblock</button></div>`).join("")||'<p class="empty">You haven’t blocked anyone.</p>'}<button class="btn g" onclick="go('me')">Back</button></div>`;
+if(s==="me"){const m=S.me,mp=S.posts.filter(p=>p.uid===S.uid);c=`<div class="scroll"><div class="card" style="text-align:center"><img src="${photo(m)}" style="width:90px;height:90px;border-radius:50%;object-fit:cover" alt=""><h2 style="margin-top:8px">${esc(m.name)}, ${esc(m.age)}</h2><p style="color:var(--mut);font-size:13px;margin:4px 0">${esc(m.bio||"")}</p><div class="st"><div><b>${mp.length}</b><span>Posts</span></div><div><b>${m.likeCount||0}</b><span>Likes</span></div><div><b>${mV().length}</b><span>Matches</span></div></div><button class="btn" onclick="S.pf={img:'',cap:''};go('post')">＋ New post</button><button class="btn g" onclick="editMe()">Edit profile & photos</button></div><h3 style="margin:18px 4px 0">My posts</h3>${gridH(mp)}<div class="card" style="margin-top:18px"><button class="btn g" onclick="S.mute=!S.mute;try{localStorage.mute=S.mute?1:0}catch(e){}if(!S.mute)ding();R()">🔔 Message sound: ${S.mute?"Off":"On"}</button><button class="btn g" onclick="go('privacy')">Privacy policy</button><button class="btn g" onclick="go('blocked')">Blocked people (${S.blocked.size})</button><button class="btn g" onclick="logout()">Log out</button><button class="btn g" style="color:#ff7a95" onclick="delAcc()">Delete my account</button></div></div>`}
+a.innerHTML=`<div class="shell"><aside class="side"><div class="lg">💘 Ria<i>ct</i></div>${nav.map(([k,i,l])=>`<button class="${s===k?"on":""}" onclick="go('${k}')">${i} ${l}${k==="matches"&&totalUnread()?`<i class="bdg">${totalUnread()}</i>`:""}</button>`).join("")}<button onclick="go('privacy')">🛡 Privacy policy</button></aside><main class="main">${S.net?"":'<div class="off">You’re offline. Online status is paused.</div>'}${S.deg?'<div class="deg">Riact is very busy right now. You can keep browsing. Likes and messages will send automatically.</div>':""}${c}</main><aside class="rp" id="rp">${rpH()}</aside></div><nav class="bn">${nav.map(([k,i,l])=>`<button class="${s===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}${k==="matches"&&totalUnread()?`<i class="bdg" style="position:absolute;top:-4px;left:55%;margin:0">${totalUnread()}</i>`:""}</button>`).join("")}</nav>`+modalH()}
+const feedH=()=>S.ul&&!S.ucur?'<p class="empty">Loading people…</p>':feedH0()+(S.umore?'<button class="btn g" style="max-width:260px;margin:14px auto" onclick="loadUsers()">Load more people</button>':"");
+const feedH0=()=>{const l=Object.values(S.users).filter(u=>u.id!==S.uid&&!bad(u.id)&&!S.hidden.has(u.id)&&(S.f==="All"||(S.f==="Men")===(u.gender==="m"))&&(!S.on||isOn(u))&&(!S.q||(u.name+" "+(u.bio||"")+" "+(u.interests||[]).join(" ")).toLowerCase().includes(S.q.toLowerCase()))).sort((a,b)=>(S.liked.has(a.id)-S.liked.has(b.id))||(isOn(b)-isOn(a)));
+return l.length?`<div class="feed">${l.map(u=>`<div class="fc" onclick="openU('${u.id}')"><img src="${photo(u)}" alt=""><div class="in"><h3>${esc(u.name)}, ${esc(u.age||"")} ${isOn(u)?'<i class="dot"></i>':""}</h3><p>${esc((u.bio||"").slice(0,70))}</p><div>${(u.interests||[]).slice(0,3).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div></div><div class="acts"><button onclick="event.stopPropagation();openU('${u.id}')" aria-label="View profile">👤</button><button onclick="event.stopPropagation();pass('${u.id}')" aria-label="Pass">✕</button><button class="y${S.liked.has(u.id)?" lk":""}" onclick="event.stopPropagation();like('${u.id}')" aria-label="Like">♥</button></div></div>`).join("")}</div>`:`<div class="empty">No one to show right now.<br>Try another filter, or<br><button class="btn" style="max-width:240px;margin:14px auto 0" onclick="S.f='All';S.on=0;S.q='';S.hidden=new Set();try{localStorage['rh_'+S.uid]='[]'}catch(e){}R()">Show everyone again</button></div>`};
+const rpH=()=>`<div class="pn"><b>🟢 Online now</b>${Object.values(S.users).filter(u=>u.id!==S.uid&&!bad(u.id)&&isOn(u)).slice(0,6).map(u=>`<button class="row" onclick="openU('${u.id}')"><img src="${photo(u)}" alt=""><div><b style="font-size:14px">${esc(u.name)}, ${esc(u.age||"")}</b><p style="color:var(--green)">● Online</p></div></button>`).join("")||'<p class="empty" style="padding:20px 0">Nobody yet</p>'}</div>`;
+const matchH=()=>mV().length?mV().slice().sort((a,b)=>lastT(b)-lastT(a)).map(m=>{const id=m.users.find(x=>x!==S.uid),u=S.users[id];return u?`<button class="row" onclick="openChat('${id}')"><img src="${photo(u)}" alt=""><div><b>${esc(u.name)}</b><p>${isOn(u)?"● Online":"Tap to chat"}</p></div>${unread(m)?`<i class="bdg" style="margin-left:auto;font-size:12px;min-width:24px;height:24px;line-height:24px;border-radius:12px">${unread(m)}</i>`:""}<span class="pl" style="margin-left:auto" onclick="event.stopPropagation();openU('${id}')">Profile</span></button>`:""}).join(""):`<p class="empty">No matches yet. Like someone in Explore.</p>`;
+const svH=()=>`<div class="mod"><div class="card c" style="text-align:center"><p style="color:var(--mut);font-size:12px;margin-bottom:8px">View-once photo. It’s already deleted from Riact.</p><img class="big" src="${S.sv.img}" alt="Photo"><button class="btn g" onclick="S.sv=null;R()">Close</button><button class="btn g" onclick="repSnap()">⚑ Report photo</button></div></div>`;
+const modalH=()=>{if(S.sv)return svH();if(S.rep)return repH();if(S.post)return postH();if(S.mm){const u=S.users[S.mm];return u?`<div class="mod"><div class="card c" style="text-align:center"><h2>It’s a match! ♥</h2><img class="big" style="margin-top:12px" src="${photo(u)}" alt=""><p style="margin-bottom:10px">You and ${esc(u.name)} liked each other.</p><button class="btn" onclick="S.mm=null;openChat('${u.id}')">Send a message</button><button class="btn g" onclick="S.mm=null;R()">Keep exploring</button></div></div>`:""}
+if(!S.modal)return"";const u=S.users[S.modal];if(!u)return"";const mt=S.matches.some(m=>m.users.includes(u.id));
+return`<div class="mod" onclick="S.modal=null;R()"><div class="card c" onclick="event.stopPropagation()"><img class="big" src="${photo(u)}" alt="">${(u.photos||[]).slice(1).map((p,i)=>`<img class="sm" src="${photo(u,i+1)}" alt="">`).join("")}<h2>${esc(u.name)}, ${esc(u.age||"")}</h2><div class="st" style="justify-content:flex-start;margin:6px 0"><div><b>${S.posts.filter(p=>p.uid===u.id).length}</b><span>Posts</span></div><div><b>${u.likeCount||0}</b><span>Likes</span></div></div><p style="color:${isOn(u)?"var(--green)":"var(--mut)"};font-size:13px">${isOn(u)?"● Online":"Offline"}</p><p style="margin:8px 0">${esc(u.bio||"")}</p><div>${(u.interests||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>${gridH(S.posts.filter(p=>p.uid===u.id))}<div class="row2" style="margin-top:8px">${mt?`<button class="btn" onclick="openChat('${u.id}')">Message</button>`:`<button class="btn ${S.liked.has(u.id)?"g":""}" onclick="like('${u.id}')">${S.liked.has(u.id)?"♥ Liked":"♥ Like"}</button>`}<button class="btn g" onclick="S.modal=null;R()">Close</button></div><div class="row2" style="margin-top:6px"><button class="btn g" style="height:40px;font-size:13px" onclick="S.rep={uid:'${u.id}'};R()">⚑ Report</button><button class="btn g" style="height:40px;font-size:13px" onclick="blockU('${u.id}')">🚫 Block</button></div></div></div>`};
+const upd=()=>{setTitle();const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&S.scr!=="chat"){const f=$("#feed");if(f&&S.scr==="explore")f.innerHTML=feedH();const r=$("#rp");if(r)r.innerHTML=rpH()}else if(S.scr!=="chat"&&S.scr!=="edit"&&S.scr!=="auth")R()};
+const go=s=>{if(s==="privacy")S.back=S.scr;S.scr=s;S.modal=null;if(s!=="chat"&&CU){CU();CU=null}if(s==="fame")loadFame();if(s==="me")refreshMe();R()};
+
+// ---- auth ----
+const fe=x=>({"auth/invalid-credential":"Wrong email or password.","auth/email-already-in-use":"That email already has an account. Try logging in.","auth/weak-password":"Password must be at least 6 characters.","auth/invalid-email":"That email doesn’t look right.","auth/popup-closed-by-user":"Sign-in cancelled.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"No internet connection."}[x.code]||String(x.message).replace("Firebase: ",""));
+async function resetPw(){const e=$("#ae").value.trim();if(!e)return $("#er").textContent="Type your email above first.";try{await auth.sendPasswordResetEmail(e);tip("Reset link sent. Check your email.")}catch(x){$("#er").textContent=fe(x)}}
+async function logout(){await pres(false);auth.signOut()}
+async function submitAuth(){const e=$("#ae").value.trim(),p=$("#ap").value,n=S.mode==="up"?$("#an").value.trim():"";$("#er").textContent="";
+try{if(S.mode==="up"){if(n.length<2)throw Error("Enter your name.");S.pn=n;const c=await auth.createUserWithEmailAndPassword(e,p);await c.user.updateProfile({displayName:n})}else await auth.signInWithEmailAndPassword(e,p)}catch(x){$("#er").textContent=fe(x)}}
+async function google(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){$("#er").textContent=fe(x)}}
+function stop(){U.forEach(f=>f());U=[];if(CU){CU();CU=null}}
+const mk=new Set();
+const isQ=e=>["resource-exhausted","unavailable","deadline-exceeded"].includes(e.code);
+const fail=e=>{if(isQ(e)){S.deg=1;startFlush();upd()}else tip(e.message)};
+function listen(){stop();U.push(
+db.collection("matches").where("users","array-contains",S.uid).limit(100).onSnapshot(s=>{const prev=S.matches,first=!S.mr;if(!first&&s.size>prev.length)tip("New match! 💘");S.mr=1;S.matches=s.docs.map(d=>({id:d.id,...d.data()}));matchPing(prev,first);fetchUsers(S.matches.map(m=>m.users.find(x=>x!==S.uid)));upd()},fail),
+db.collection("blocks").where("by","==",S.uid).onSnapshot(s=>{S.blocked=new Set(s.docs.map(d=>d.data().who));upd()},fail),
+db.collection("blocks").where("who","==",S.uid).onSnapshot(s=>{S.blockedBy=new Set(s.docs.map(d=>d.data().by));upd()},fail))}
+const idq=ids=>db.collection("users").where(firebase.firestore.FieldPath.documentId(),"in",ids);
+async function loadUsers(reset){if(S.ul)return;S.ul=1;if(reset)S.ucur=null;
+try{let q=db.collection("users");if(S.ucur)q=q.startAfter(S.ucur);const s=await q.limit(20).get();s.forEach(d=>{if(!d.data().demo)S.users[d.id]={id:d.id,...d.data()}});S.ucur=s.docs[s.docs.length-1]||S.ucur;S.umore=s.size===20;S.ul=0;upd();refreshPres()}catch(e){S.ul=0;fail(e)}}
+async function fetchUsers(ids){const need=[...new Set(ids)].filter(x=>x&&!S.users[x]&&!S.gone.has(x));for(let i=0;i<need.length;i+=10){const part=need.slice(i,i+10);try{const s=await idq(part).get();const f=new Set();s.forEach(d=>{f.add(d.id);if(!d.data().demo)S.users[d.id]={id:d.id,...d.data()}});part.forEach(x=>{if(!f.has(x))S.gone.add(x)})}catch(e){fail(e)}}upd()}
+async function loadMine(){try{const[a,b]=await Promise.all([db.collection("likes").where("from","==",S.uid).limit(300).get(),db.collection("postLikes").where("uid","==",S.uid).limit(300).get()]);S.liked=new Set(a.docs.map(d=>d.data().to));S.pl=new Set(b.docs.map(d=>d.data().post));upd()}catch(e){fail(e)}loadPosts(S.uid,true)}
+const addPosts=docs=>{docs.forEach(d=>{const i=S.posts.findIndex(p=>p.id===d.id),o={id:d.id,...d.data()};if(i<0)S.posts.push(o);else S.posts[i]=o});const t=p=>p.at&&p.at.toMillis?p.at.toMillis():9e15;S.posts.sort((a,b)=>t(b)-t(a))};
+async function loadPosts(uid,force){if(S.pc[uid]&&!force)return;S.pc[uid]=1;try{const s=await db.collection("posts").where("uid","==",uid).limit(12).get();addPosts(s.docs);upd()}catch(e){S.pc[uid]=0;fail(e)}}
+async function loadFame(force){if(!force&&S.fameAt&&Date.now()-S.fameAt<120000)return;S.fameAt=Date.now();
+try{const[a,b]=await Promise.all([db.collection("users").orderBy("likeCount","desc").limit(20).get(),db.collection("posts").orderBy("likeCount","desc").limit(20).get()]);S.fp=a.docs.map(d=>({id:d.id,...d.data()})).filter(u=>!u.demo);addPosts(b.docs);S.fq=b.docs.map(d=>d.id);S.fp.forEach(u=>{if(!S.users[u.id])S.users[u.id]=u});await fetchUsers(b.docs.map(d=>d.data().uid));upd()}catch(e){S.fameAt=0;S.fp=S.fp||[];fail(e)}}
+async function refreshMe(){try{const d=await db.collection("users").doc(S.uid).get();if(d.exists){S.me={id:S.uid,...d.data()};S.users[S.uid]=S.me;upd()}}catch(e){}}
+async function refreshPres(){if(!S.uid||document.hidden||!S.net)return;const ids=[...new Set([...Object.keys(S.users).slice(0,30),...S.matches.map(m=>m.users.find(x=>x!==S.uid)),S.chat?S.chat.o:null])].filter(x=>x&&x!==S.uid).slice(0,40),on=new Set();
+try{for(let i=0;i<ids.length;i+=10){const s=await db.collection("presence").where(firebase.firestore.FieldPath.documentId(),"in",ids.slice(i,i+10)).get();s.forEach(d=>{const a=d.data().at;if(a&&a.toMillis&&Date.now()-a.toMillis()<330000)on.add(d.id)})}S.onl=on;upd()}catch(e){fail(e)}}
+const startPres=()=>{clearInterval(S.pt);S.pt=setInterval(()=>{pres(S.net&&!document.hidden);refreshPres()},150000)};
+function boot2(){loadOut();listen();loadMine();loadUsers(true);pres(true);startPres();if(S.out.length)startFlush()}
+// ---- outbox (keeps likes and messages when Riact is busy) ----
+const save=()=>{try{localStorage["ob_"+S.uid]=JSON.stringify(S.out)}catch(e){}};
+function loadOut(){try{S.out=JSON.parse(localStorage["ob_"+S.uid]||"[]")}catch(e){S.out=[]}}
+function startFlush(){if(!S.ft)S.ft=setInterval(flush,30000)}
+async function flush(){if(!S.uid||!S.net)return;try{await db.collection("presence").doc(S.uid).get()}catch(e){if(isQ(e))return}
+for(const op of S.out.slice(0,15)){try{if(op.t==="msg")await sendMsg(op.mid,op.text);else{if(await doLike(op.id))tip("New match! 💘")}S.out=S.out.filter(x=>x!==op)}catch(e){if(isQ(e))break;S.out=S.out.filter(x=>x!==op)}}
+save();if(!S.out.length){S.deg=0;clearInterval(S.ft);S.ft=0}upd();paint()}
+const pres=v=>S.uid&&S.me&&db.collection("presence").doc(S.uid).set({at:v?ts():firebase.firestore.Timestamp.fromMillis(0)}).catch(()=>{});
+
+// ---- profile ----
+function editMe(){const m=S.me;S.edit={name:m.name,age:m.age,gender:m.gender||"w",bio:m.bio||"",interests:(m.interests||[]).join(", "),photos:[...(m.photos||[])].slice(0,MAXP)};S.setup=0;S.scr="edit";R()}
+const editH=()=>{const e=S.edit;return`<div class="card c"><h2 style="margin-bottom:12px">${S.setup?"Set up your profile":"Edit profile"}</h2><input id="en" placeholder="Name" value="${esc(e.name)}"><input id="ea" type="number" min="18" max="99" placeholder="Age (18+)" value="${esc(e.age)}"><select id="eg"><option value="w" ${e.gender==="w"?"selected":""}>Woman</option><option value="m" ${e.gender==="m"?"selected":""}>Man</option></select><textarea id="eb" rows="3" maxlength="300" placeholder="About me">${esc(e.bio)}</textarea><input id="ei" placeholder="Interests, separated by commas" value="${esc(e.interests)}"><div class="ph">${e.photos.map((p,i)=>`<div><img src="${p}" alt=""><button onclick="rmPh(${i})" aria-label="Remove">✕</button></div>`).join("")}${e.photos.length<MAXP?`<label class="add">＋<input type="file" accept="image/*" multiple hidden onchange="addPh(this.files)"></label>`:""}</div><p class="err" id="er"></p><button class="btn" onclick="saveP()">Save</button>${S.setup?"":`<button class="btn g" onclick="go('me')">Cancel</button>`}</div>`};
+const readF=()=>{S.edit={...S.edit,name:$("#en").value,age:$("#ea").value,gender:$("#eg").value,bio:$("#eb").value,interests:$("#ei").value}};
+async function addPh(f){readF();for(const x of [...f].slice(0,MAXP-S.edit.photos.length)){try{S.edit.photos.push(await shrink(x,600,.7))}catch(e){tip("Couldn’t read that image")}}R()}
+function rmPh(i){readF();S.edit.photos.splice(i,1);R()}
+async function saveP(){readF();const e=S.edit,age=+e.age;if(e.name.trim().length<2)return $("#er").textContent="Enter your name.";if(!(age>=18&&age<=99))return $("#er").textContent="You must be 18 or older.";if(!e.photos.length)return $("#er").textContent="Add at least one photo.";
+const d={name:e.name.trim(),age,gender:e.gender,bio:e.bio.trim(),interests:e.interests.split(",").map(x=>x.trim()).filter(Boolean).slice(0,6),photos:e.photos };
+try{await db.collection("users").doc(S.uid).set(d,{merge:true});S.me={id:S.uid,...d};if(S.setup){S.setup=0;boot2()}S.scr="explore";R()}catch(x){$("#er").textContent=x.message}}
+
+// ---- likes, matches ----
+function pass(id){S.hidden.add(id);try{localStorage["rh_"+S.uid]=JSON.stringify([...S.hidden])}catch(e){}R()}
+async function doLike(id){const b=db.batch();b.set(db.collection("likes").doc(S.uid+"_"+id),{from:S.uid,to:id,at:ts()});b.update(db.collection("users").doc(id),{likeCount:firebase.firestore.FieldValue.increment(1)});await b.commit();
+const back=(await db.collection("likes").doc(id+"_"+S.uid).get()).exists;if(back)await db.collection("matches").doc([S.uid,id].sort().join("_")).set({users:[S.uid,id],at:ts()});return back}
+async function like(id){if(!S.net)return tip("You’re offline. Reconnect to like.");const u=S.users[id];if(!u||S.busy)return;if(S.liked.has(id))return tip("You already liked "+u.name);S.busy=1;
+try{const back=await doLike(id);S.liked.add(id);S.modal=null;if(back){S.mm=id;R()}else{tip("You liked "+u.name);R()}}
+catch(x){if(isQ(x)){S.out.push({t:"like",id});save();S.liked.add(id);S.modal=null;fail(x);tip("Saved. It will send when Riact is back.");R()}else tip(x.message)}S.busy=0}
+
+// ---- posts, fame, report, block ----
+const bad=id=>S.blocked.has(id)||S.blockedBy.has(id);
+const vis=()=>Object.values(S.users).filter(u=>!bad(u.id));
+const mV=()=>S.matches.filter(m=>{const id=m.users.find(x=>x!==S.uid);return S.users[id]&&!bad(id)});
+const pimg=p=>/^data:image\//.test(p.img||"")?p.img:"";
+const openU=id=>{if(id===S.uid)go("me");else{S.modal=id;loadPosts(id);R()}};
+const gridH=l=>l.length?`<div class="pg">${l.map(p=>`<button onclick="S.post='${p.id}';R()"><img src="${pimg(p)}" alt=""><b>♥ ${p.likeCount||0}</b></button>`).join("")}</div>`:'<p class="empty" style="padding:30px 0">No posts yet</p>';
+const medal=i=>["🥇","🥈","🥉"][i]||i+1;
+const fameH=()=>{if(!S.fp)return'<div class="scroll"><p class="empty">Loading…</p></div>';const t=S.fame==="people",pp=S.fp.filter(u=>u.likeCount>0&&!bad(u.id)),ps=S.fq.map(id=>S.posts.find(p=>p.id===id)).filter(p=>p&&p.likeCount>0&&S.users[p.uid]&&!bad(p.uid));
+return`<div class="scroll"><h2 style="margin:8px 0 2px">🏆 Hall of Fame</h2><p style="color:var(--mut);font-size:13px">The most liked people and posts on Riact</p><div class="ft"><button class="pl ${t?"on":""}" onclick="S.fame='people';R()">Top people</button><button class="pl ${t?"":"on"}" onclick="S.fame='posts';R()">Top posts</button></div>${t?(pp.length?pp.map((u,i)=>`<button class="row" onclick="openU('${u.id}')"><span class="rk">${medal(i)}</span><img src="${photo(u)}" alt=""><div><b>${esc(u.name)}, ${esc(u.age||"")}</b><p>♥ ${u.likeCount} likes</p></div></button>`).join(""):'<p class="empty">No likes yet. Be the first!</p>'):(ps.length?ps.map((p,i)=>`<button class="row" onclick="S.post='${p.id}';R()"><span class="rk">${medal(i)}</span><img src="${pimg(p)}" alt="" style="border-radius:10px"><div><b>${esc(S.users[p.uid].name)}</b><p>♥ ${p.likeCount} · ${esc((p.caption||"").slice(0,40))}</p></div></button>`).join(""):'<p class="empty">No post likes yet.</p>')}</div>`};
+const postH=()=>{const p=S.posts.find(x=>x.id===S.post);if(!p)return"";const u=S.users[p.uid]||{name:"Unknown",id:p.uid},lk=S.pl.has(p.id),mine=p.uid===S.uid;
+return`<div class="mod" onclick="S.post=null;R()"><div class="card c" onclick="event.stopPropagation()"><div class="row" style="border:0;padding:0 0 10px;cursor:pointer" onclick="S.post=null;openU('${u.id}')"><img src="${photo(u)}" alt=""><b>${esc(u.name)}</b></div><img class="big" src="${pimg(p)}" alt=""><p style="margin:4px 0 10px">${esc(p.caption||"")}</p><div class="row2"><button class="btn ${lk?"g":""}" onclick="likePost('${p.id}')">${lk?"♥ Liked":"♡ Like"} · ${p.likeCount||0}</button>${mine?`<button class="btn g" onclick="delPost('${p.id}')">Delete</button>`:`<button class="btn g" onclick="S.rep={uid:'${p.uid}',post:'${p.id}'};R()">⚑ Report</button>`}</div><button class="btn g" style="margin-top:8px" onclick="S.post=null;R()">Close</button></div></div>`};
+const postFormH=()=>`<div class="card c"><h2 style="margin-bottom:12px">New post</h2>${S.pf.img?`<img class="big" src="${S.pf.img}" alt="">`:`<label class="add" style="width:100%;height:160px;margin-bottom:10px">📷 Choose a photo<input type="file" accept="image/*" hidden onchange="pickPost(this.files)"></label>`}<textarea id="pc" rows="3" maxlength="200" placeholder="Write a caption…">${esc(S.pf.cap)}</textarea><p class="err" id="er"></p><button class="btn" onclick="savePost()">Post</button><button class="btn g" onclick="go('me')">Cancel</button></div>`;
+async function pickPost(f){if(!f[0])return;try{S.pf.img=await shrink(f[0],800,.7)}catch(e){tip("Couldn’t read that image")}R()}
+async function savePost(){S.pf.cap=$("#pc").value.trim();if(S.posts.filter(p=>p.uid===S.uid).length>=MAXPOSTS)return $("#er").textContent="You can have up to "+MAXPOSTS+" posts. Delete one to add a new one.";if(!S.pf.img)return $("#er").textContent="Choose a photo first.";if(!S.net)return $("#er").textContent="You’re offline.";
+try{await db.collection("posts").add({uid:S.uid,img:S.pf.img,caption:S.pf.cap.slice(0,200),likeCount:0,at:ts()});tip("Posted!");await loadPosts(S.uid,true);go("me")}catch(x){$("#er").textContent=x.message}}
+async function likePost(id){if(!S.net)return tip("You’re offline.");if(S.pl.has(id)||S.busy)return;S.busy=1;const p=S.posts.find(x=>x.id===id);
+try{const b=db.batch();b.set(db.collection("postLikes").doc(id+"_"+S.uid),{post:id,uid:S.uid,owner:p.uid,at:ts()});b.update(db.collection("posts").doc(id),{likeCount:firebase.firestore.FieldValue.increment(1)});await b.commit();p.likeCount=(p.likeCount||0)+1;S.pl.add(id);upd()}catch(x){fail(x)}S.busy=0}
+async function delPost(id){if(!confirm("Delete this post?"))return;try{await db.collection("posts").doc(id).delete();S.posts=S.posts.filter(p=>p.id!==id);S.post=null;tip("Post deleted")}catch(x){tip(x.message)}}
+const RS=["Fake profile or spam","Inappropriate photos or content","Harassment or abuse","Underage user","Scam or asking for money","Other"];
+const repH=()=>`<div class="mod"><div class="card c"><h2 style="margin-bottom:10px">Report ${S.rep.post?"post":"user"}</h2><select id="rr">${RS.map(x=>`<option>${x}</option>`).join("")}</select><textarea id="rd" rows="3" maxlength="300" placeholder="Details (optional)"></textarea><button class="btn" onclick="sendRep()">Send report</button><button class="btn g" onclick="S.rep=null;R()">Cancel</button></div></div>`;
+async function sendRep(){const r=S.rep;try{await db.collection("reports").add({by:S.uid,target:r.uid,post:r.post||null,reason:$("#rr").value,details:$("#rd").value.trim().slice(0,300),at:ts()});S.rep=null;tip("Report sent. Thank you.");R()}catch(x){tip(x.message)}}
+async function blockU(id){if(!confirm("Block "+((S.users[id]||{}).name||"this person")+"? You won’t see each other any more."))return;try{await db.collection("blocks").doc(S.uid+"_"+id).set({by:S.uid,who:id,at:ts()});S.modal=null;tip("Blocked");if(S.scr==="chat")go("matches");else R()}catch(x){tip(x.message)}}
+const unblock=id=>db.collection("blocks").doc(S.uid+"_"+id).delete().then(()=>tip("Unblocked")).catch(x=>tip(x.message));
+async function delAcc(){const u=auth.currentUser;if(Date.now()-new Date(u.metadata.lastSignInTime)>240000)return tip("For safety, log out and log back in, then delete your account right away.");
+if(!confirm("Delete your account permanently? Your profile and posts will be removed."))return;
+try{const b=db.batch();S.posts.filter(p=>p.uid===S.uid).forEach(p=>b.delete(db.collection("posts").doc(p.id)));b.delete(db.collection("users").doc(S.uid));b.delete(db.collection("presence").doc(S.uid));await b.commit();S.me=null;await u.delete()}catch(x){tip(x.message)}}
+// ---- chat ----
+function openChat(id){S.chat={mid:[S.uid,id].sort().join("_"),o:id};S.msgs=[];S.old=[];S.live=[];S.more=0;S.moreSet=0;S.oldest=null;S.scr="chat";S.modal=null;R();if(CU)CU();refreshPres();resetUnread();
+CU=db.collection("matches").doc(S.chat.mid).collection("messages").orderBy("at").limitToLast(30).onSnapshot(s=>{S.live=s.docs.map(d=>({id:d.id,...d.data()}));S.first=s.docs[0]||null;if(!S.moreSet){S.more=s.size>=30;S.moreSet=1}S.msgs=S.old.concat(S.live);paint()},fail)}
+async function loadOld(){const cur=S.oldest||S.first;if(!cur)return;try{const s=await db.collection("matches").doc(S.chat.mid).collection("messages").orderBy("at").endBefore(cur).limitToLast(30).get();S.old=s.docs.map(d=>({id:d.id,...d.data()})).concat(S.old);S.oldest=s.docs[0]||S.oldest;S.more=s.size>=30;S.keep=1;S.msgs=S.old.concat(S.live);paint()}catch(e){fail(e)}}
+function paint(){const m=$("#msgs");if(!m)return;const gap=m.scrollHeight-m.scrollTop,own=S.chat?S.out.filter(x=>x.t==="msg"&&x.mid===S.chat.mid):[];
+const row=x=>{const me=x.from===S.uid,tm=x.at&&x.at.toDate?x.at.toDate().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"…";const b=x.snap?(x.opened?"📷 Opened":me?"📷 Photo sent":`<a href="#" style="color:#fff;font-weight:600" onclick="openSnap('${x.snap}','${x.id}');return false">📷 Photo · tap to view</a>`):esc(x.t);return`<div class="m ${me?"me":""}">${b}<time>${tm}</time></div>`};
+m.innerHTML=(S.more?'<button class="pl" style="align-self:center" onclick="loadOld()">Load earlier messages</button>':"")+S.msgs.map(row).join("")+own.map(x=>`<div class="m me">${esc(x.text)}<time>⏳ sending…</time></div>`).join("")||'<p class="empty">Say hi 👋</p>';
+m.scrollTop=S.keep?m.scrollHeight-gap:m.scrollHeight;S.keep=0}
+async function send(){if(!S.net)return tip("You’re offline. Reconnect to send.");const i=$("#mi"),t=i.value.trim();if(!t)return;i.value="";const mid=S.chat.mid;
+try{await sendMsg(mid,t)}catch(x){if(isQ(x)){S.out.push({t:"msg",mid,text:t});save();fail(x);paint()}else tip(x.message)}}
+async function pick(f){if(!f[0])return;if(!S.net)return tip("You’re offline. Reconnect to send.");const mid=S.chat.mid,o=S.chat.o;tip("Sending photo…");
+try{const img=await shrink(f[0],800,.6),b=db.batch(),sr=db.collection("snaps").doc(),mr=db.collection("matches").doc(mid).collection("messages").doc();
+b.set(sr,{from:S.uid,to:o,img,at:ts(),expireAt:firebase.firestore.Timestamp.fromMillis(Date.now()+7*864e5)});b.set(mr,{from:S.uid,snap:sr.id,at:ts()});b.update(mref(mid),{["unread."+o]:inc(1),lastAt:ts()});await b.commit()}catch(x){fail(x)}}
+async function openSnap(sid,mid){const r=db.collection("snaps").doc(sid);try{const d=await r.get();if(!d.exists)throw{code:"permission-denied"};S.sv={img:d.data().img,from:d.data().from};R();await r.delete();markOpened(mid)}catch(e){if(e.code==="permission-denied"){tip("This photo has expired.");markOpened(mid)}else fail(e)}}
+const markOpened=mid=>db.collection("matches").doc(S.chat.mid).collection("messages").doc(mid).update({opened:true}).catch(()=>{});
+async function repSnap(){const v=S.sv;try{await db.collection("reports").add({by:S.uid,target:v.from,reason:"Unwanted photo (view-once)",snapImg:v.img,at:ts()});tip("Report sent. Thank you.")}catch(x){fail(x)}}
+
+async function getMe(uid){let e;for(let i=0;i<5;i++){try{return await db.collection("users").doc(uid).get()}catch(x){e=x;await new Promise(r=>setTimeout(r,700*(i+1)))}}throw e}
+// ---- boot ----
+if(typeof firebase!=="undefined"&&!FB.apiKey.startsWith("YOUR")){firebase.initializeApp(FB);auth=firebase.auth();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});db=firebase.firestore();
+auth.onAuthStateChanged(async u=>{stop();if(!u){S.me=null;S.uid=null;S.users={};S.liked=new Set();S.likedMe=new Set();S.matches=[];S.posts=[];S.pl=new Set();S.blocked=new Set();S.blockedBy=new Set();S.mr=0;S.modal=S.post=S.rep=S.mm=S.sv=null;mk.clear();S.onl=new Set();S.out=[];S.pc={};S.gone=new Set();S.ucur=null;S.umore=0;S.fp=null;S.fameAt=0;S.welcomed=0;document.title="Riact";clearInterval(S.pt);S.scr="auth";return R()}S.uid=u.uid;S.mr=0;try{S.hidden=new Set(JSON.parse(localStorage["rh_"+u.uid]||"[]"))}catch(e){}
+try{const d=await getMe(u.uid);if(d.exists){S.me={id:u.uid,...d.data()};if(["auth","edit","load"].includes(S.scr))S.scr="explore";boot2()}
+else{S.edit={name:u.displayName||S.pn||"",age:"",gender:"w",bio:"",interests:"",photos:[]};S.setup=1;S.scr="edit"}}catch(x){S.scr="err"}R()});
+document.addEventListener("visibilitychange",()=>{pres(!document.hidden&&S.net);if(!document.hidden)refreshPres()});
+addEventListener("pagehide",()=>pres(false));
+addEventListener("online",()=>{S.net=true;tip("Back online");pres(true);if(S.scr!=="chat"&&S.scr!=="edit")R()});
+addEventListener("offline",()=>{S.net=false;tip("You’re offline");if(S.scr!=="chat"&&S.scr!=="edit")R()})}
+R();
+</script>
+</body>
+</html>
